@@ -2957,5 +2957,38 @@ window.__axCallSign={bound:false,slots:['header','contact']};
 [data-hero-copy]{padding-top:48dvh!important}
 [data-editorial-hero] h1{font-size:clamp(2.2rem,8.5vw,3.4rem)!important}
 @media(max-height:720px){[data-hero-copy]{padding-top:30svh!important}}</style>
+<style data-dock-overlap="v1">
+body.dock-overlap-off .bottom-bar,body.dock-overlap-off [data-bottom-dock]{opacity:0!important;pointer-events:none!important;transform:translateY(90px)!important;visibility:hidden!important}
+body.ppt-on.dock-overlap-off .ppt-deck>.ppt-slide>.wrap{padding-bottom:calc(var(--ax-pill-nogo,66px) + var(--size-2,8px))!important}
+</style>
+<script data-dock-overlap="v1">
+(function(){var dock=document.querySelector('[data-bottom-dock]');if(!dock)return;
+var btn=dock.querySelector('button,a');var SEL='.btn-cta,.result,form,input,select,textarea,details,.card,[data-interactive],.ax-footer-legal,.ax-contact-call';
+function visible(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+ return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&cs.display!=='none'&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)>0.05}
+function activeSlide(){var slides=document.querySelectorAll('.ppt-slide');
+ if(document.body.classList.contains('ppt-on')&&slides.length){var i=(parseInt(document.documentElement.dataset.pptSlide||'1',10)||1)-1;return slides[Math.max(0,Math.min(slides.length-1,i))]}
+ var cur=null;document.querySelectorAll('[data-app-screen]').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=innerHeight*.55&&r.bottom>innerHeight*.25)cur=s});return cur}
+function dockYield(){var slide=activeSlide();var hide=false,why='';
+ if(document.querySelector('.menu-sheet.open,.ax-ticket-modal.open,dialog[open]')){hide=true;why='overlay-open'}
+ else if(slide&&(slide.id==='reserve'||slide.id==='contact'||slide.tagName==='FOOTER')){hide=true;why='reserve-contact-footer'}
+ else if(slide){var label=btn?btn.textContent.trim().toLowerCase():'';
+  var dup=[].some.call(slide.querySelectorAll('.btn-cta,button,a'),function(el){if(!visible(el))return false;
+   var t=el.textContent.trim().toLowerCase(),href=el.getAttribute&&el.getAttribute('href')||'';
+   return (label&&t===label)||/#(reserve|book|booking)/.test(href)||/^(book|check my date|reserve|booking|check availability|book now|book a)/.test(t)});
+  if(dup){hide=true;why='duplicate-booking-cta'}
+  else{var zone={top:innerHeight-152,bottom:innerHeight-56,left:0,right:innerWidth};/* fixed dock zone: hidden transform must not shift measurement */
+   hide=[].some.call(slide.querySelectorAll(SEL),function(el){if(!visible(el))return false;var r=el.getBoundingClientRect();
+    return r.bottom>zone.top&&r.top<zone.bottom&&r.right>zone.left&&r.left<zone.right});
+   if(hide)why='content-in-dock-zone'}}
+ document.body.classList.toggle('dock-overlap-off',hide);
+ dock.setAttribute('aria-hidden',hide?'true':'false');if(btn)btn.tabIndex=hide?-1:0;
+ dock.dataset.dockState=hide?('yield:'+why):'clear';return !hide}
+window.__axDockOverlap={yield:dockYield};
+addEventListener('resize',dockYield,{passive:true});
+document.addEventListener('click',function(){setTimeout(dockYield,60);setTimeout(dockYield,700)},true);
+new MutationObserver(function(){requestAnimationFrame(dockYield)}).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:false});
+setInterval(dockYield,400);dockYield();setTimeout(dockYield,800);})();
+</script>
 </body>
 </html>
