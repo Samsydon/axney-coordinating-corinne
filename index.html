@@ -3351,5 +3351,27 @@ html[data-ppt-slide="1"]:not([data-theme="dark"]) header[data-editorial-header] 
 #projects .gal-strip.view-moment figure.media-card{height:calc(var(--size-14) + var(--size-12))!important}
 @media(min-width:768px){#projects .gal-strip figure.media-card{height:340px!important}#projects .gal-strip.view-moment figure.media-card{height:440px!important}}
 </style>
+<style data-canvas-math="v1">
+/* Canvas math (30Dec00:05 phone verdict): arrange objects on slide
+   canvas so nothing overlaps/touches/bumps mobile; padding +
+   objects mathematically, empty space eased into objects.
+   Tokens: gutter12 gap12 pillH36 dockH52.
+   Pill row bottom12 top48; dock bottom60 (=12+36+12) top112;
+   content reserve124 (=112+12). Root of touch: dock padding8 +
+   button52 overflowed dock h52 by 8, button bottom == pill top;
+   arrow h44 top == dock bottom. Now dock padding0 button inset0,
+   arrow 32x36 in pill row, horizontal gaps >=12 at 320-430. */
+@media(max-width:767px){
+ :root{--ax-canvas-gap:12px;--ax-chrome-reserve:calc(124px + env(safe-area-inset-bottom))}
+ .bottom-bar{bottom:calc(60px + env(safe-area-inset-bottom))!important;height:52px!important;min-height:52px!important;padding:0!important;left:12px!important;right:12px!important}
+ .ax-dock-book{height:52px!important;min-height:52px!important;width:100%!important;margin:0!important}
+ .ax-section-pill,.ax-powered-pill{bottom:calc(12px + env(safe-area-inset-bottom))!important;height:36px!important;max-width:calc(50% - 40px)!important}
+ .ax-section-pill{left:12px!important}
+ .ax-powered-pill{right:12px!important}
+ .ax-back-top{bottom:calc(12px + env(safe-area-inset-bottom))!important;height:36px!important;width:32px!important;min-width:32px!important;min-height:36px!important;left:50%!important;transform:translateX(-50%)!important;padding:0!important}
+ .ppt-deck>.ppt-slide:not(#home)>.wrap,.ppt-deck>footer.ppt-slide>.ax-footer-inner{gap:12px}
+}
+</style>
+<script data-canvas-math="v1">(function(){document.documentElement.dataset.canvasMath='gap12-pill36-dock52-reserve124'})();</script>
 </body>
 </html>
