@@ -44,7 +44,7 @@ html body .hero .hero-authority-bar .auth-item img{padding:0!important}
 html body .ax-powered-pill,html body .ax-section-pill{height:36px!important;min-height:36px!important;max-height:36px!important}
 @media(max-width:767px){
  html,body{height:100dvh!important;overflow:hidden!important}
- html body .ppt-deck{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;margin:0!important;overflow:hidden!important}
+ html body .ppt-deck{position:fixed!important;inset:0 auto auto 0!important;width:100%!important;height:auto!important;max-height:none!important;margin:0!important;overflow:visible!important}html body .ppt-deck>.ppt-slide{content-visibility:visible!important;contain-intrinsic-size:none!important}
  html body .ppt-slide{width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important}
 }
 html body .hero [data-hero-copy]{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:0 20px 21px!important;height:100%!important;justify-content:flex-end!important}
@@ -1299,7 +1299,7 @@ window.__axneyCraft={stepper:paint};
 @media(max-width:1024px){
  html.ppt-on,body.ppt-on{height:100dvh;overflow:hidden;overscroll-behavior:none;scroll-snap-type:none;scroll-behavior:auto}
  body.ppt-on{position:fixed;inset:0;width:100%;touch-action:none}
- .ppt-deck{height:100dvh;will-change:transform;transition:transform var(--duration-7) var(--ease-snappy)}
+ .ppt-deck{height:auto;overflow:visible;will-change:transform;transition:transform var(--duration-7) var(--ease-snappy)}.ppt-deck>.ppt-slide{content-visibility:visible!important;contain-intrinsic-size:none!important}
  .ppt-deck>.ppt-slide{margin:0!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden;scroll-snap-align:none;scroll-margin:0;flex:none}
  body.ppt-on main{display:none}
  
