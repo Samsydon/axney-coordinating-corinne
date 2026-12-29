@@ -3624,6 +3624,11 @@ document.querySelectorAll('#proof *').forEach(function(e){
  html body .hero h1{font-size:clamp(1.55rem,3.6vw,1.85rem)!important}
  html body .hero .hero-media{object-position:66% 16%!important}
  html body #process .tool-banner{height:220px!important;min-height:220px!important}
+ /* contact footer 741px < 1024 viewport: anchor clamped at max
+    scroll, reserve talk-note landed under fixed header; footer
+    full-height at tablet so contact top reaches viewport top */
+ html body footer#contact{min-height:100dvh!important}
+ html body #contact .ax-footer-inner{display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:calc(100dvh - 112px)!important;box-sizing:border-box!important}
 }
 @media(min-width:1024px){
  html body #proof .ax-review-hint{display:none!important}
