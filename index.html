@@ -267,7 +267,7 @@ body.dock-suppressed .bottom-bar,body:not(.scrolled) .bottom-bar,body.at-reserve
 <div class="backdrop" id="backdrop"></div>
 <nav class="menu-sheet" data-menu-sheet data-option-menu="screens" id="menuSheet" aria-label="Menu">
 <div class="grab"></div><div class="menu-head"><strong>Screens</strong><span id="menuCurrent">Home</span><button type="button" id="menuClose" class="menu-close" aria-label="Close menu">Close</button></div>
-<a data-screen-link href="#proof">Proof</a><a data-screen-link href="#services">Services</a><a data-screen-link href="#projects">Portfolio</a><a data-screen-link href="#planner">Day Studio</a><a data-screen-link href="#code">Vendor Handoff</a><a data-screen-link href="#process">Process &amp; FAQ</a><a data-screen-link href="#reserve">Check my date</a><a href="https://www.instagram.com/coordinating_corinne/" target="_blank" rel="noopener">Instagram DM</a>
+<a data-screen-link href="#home">Home</a><a data-screen-link href="#proof">Proof</a><a data-screen-link href="#services">Services</a><a data-screen-link href="#projects">Portfolio</a><a data-screen-link href="#planner">Day Studio</a><a data-screen-link href="#code">Vendor Handoff</a><a data-screen-link href="#process">Process &amp; FAQ</a><a data-screen-link href="#reserve">Check my date</a><a data-screen-link href="#contact">Contact</a><a href="https://www.instagram.com/coordinating_corinne/" target="_blank" rel="noopener">Instagram DM</a>
 </nav>
 <div class="ax-ticket-modal taste-469-paper-ticket" data-booking-modal id="ticketModal" role="dialog" aria-modal="true" aria-labeledby="ticketHead">
 <svg class="ticket-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg><h2 id="ticketHead">Your date inquiry, previewed!</h2>
@@ -2975,8 +2975,8 @@ function dockYield(){var slide=activeSlide();var hide=false,why='';
 window.__axDockOverlap={yield:dockYield};
 addEventListener('resize',dockYield,{passive:true});
 document.addEventListener('click',function(){setTimeout(dockYield,60);setTimeout(dockYield,700)},true);
-new MutationObserver(function(){requestAnimationFrame(dockYield)}).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true,subtree:false});
-setInterval(dockYield,400);dockYield();setTimeout(dockYield,800);})();
+/* dock sole owner: dock-menu-scroll-fix */
+dockYield();})();
 </script>
 
 <style data-taste-revamp="2026-12-29">
@@ -3195,5 +3195,106 @@ html[data-theme="dark"] header[data-editorial-header] .header-logo,html[data-the
 }
 </style>
 <script data-chrome-reserve>(function(){document.querySelectorAll('.ppt-slide:not(#home)>.wrap,footer.ppt-slide>.ax-footer-inner').forEach(function(e){e.setAttribute('data-inner-scroll','')})})();</script>
+
+<style data-dock-menu-scroll-fix="2026-12-29">
+/* Phone verdict 29Dec21:18: dock/menu missing, stuck scroll over forms.
+   Root: 5 stacked dock suppressors + dock-overlap hiding on any
+   card/result/form in zone; nested result/form/panel scrollers
+   trapping swipe. Sole dock owner below; single scroll owner wrap. */
+@media(max-width:767px){
+ header[data-editorial-header]{padding-top:env(safe-area-inset-top)!important;height:calc(72px + env(safe-area-inset-top))!important}
+ .ppt-deck>section.blk.ppt-slide,.ppt-deck>footer.ppt-slide{padding-top:calc(72px + env(safe-area-inset-top))!important}
+ body.ppt-on:not(.dock-off):not(.dock-menu-off) .bottom-bar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+ body.dock-menu-off .bottom-bar{opacity:0!important;visibility:hidden!important;transform:translateY(90px)!important;pointer-events:none!important}
+ .ppt-deck>#reserve>.wrap,.ppt-deck>footer#contact>.ax-footer-inner{height:calc(100dvh - 72px - env(safe-area-inset-top) - 60px - env(safe-area-inset-bottom))!important;max-height:calc(100dvh - 72px - env(safe-area-inset-top) - 60px - env(safe-area-inset-bottom))!important;margin-bottom:calc(60px + env(safe-area-inset-bottom))!important}
+ /* pills+arrow extreme bottom, dock menu above them, content clear */
+ .ax-section-pill,.ax-powered-pill,.ax-back-top{bottom:calc(12px + env(safe-area-inset-bottom))!important}
+ .bottom-bar{bottom:calc(56px + env(safe-area-inset-bottom))!important}
+ .menu-sheet{max-height:92dvh!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y}
+ body:has(.menu-sheet.open) .ax-section-pill,body:has(.menu-sheet.open) .ax-powered-pill,body:has(.menu-sheet.open) .ax-back-top,body:has(.menu-sheet.open) .bottom-bar{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ .ppt-slide .result,.ppt-slide .brief-summary,.ppt-slide .proj-panel,
+ .ppt-slide .ax-anchor-body,.ppt-slide .code-panel[role="tabpanel"],
+ .ppt-slide #reserve [role="tabpanel"],.ppt-slide form{
+  overflow:visible!important;max-height:none!important;
+  overscroll-behavior:auto!important;touch-action:pan-y!important}
+ .ppt-slide textarea{overflow-y:auto!important;max-height:180px!important}
+ html.ppt-on,body.ppt-on{position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;overflow:hidden!important}
+ .ppt-deck{height:100dvh!important}
+ .ppt-deck>.ppt-slide{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
+ .ppt-deck>.ppt-slide:not(#home)>.wrap,.ppt-deck>footer.ppt-slide>.ax-footer-inner{
+  overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch}
+}
+</style>
+<script data-dock-menu-scroll-fix="2026-12-29">
+(function(){
+var dock=document.querySelector('[data-bottom-dock]');if(!dock)return;
+var btn=dock.querySelector('button,a');
+function dupInDockZone(slide){
+ if(!slide)return false;
+ return [].some.call(slide.querySelectorAll('.btn-cta,button,a'),function(el){
+  if(el===btn||dock.contains(el))return false;
+  var r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  if(r.width<1||r.height<1||cs.display==='none'||cs.visibility==='hidden')return false;
+  var t=(el.textContent||'').trim().toLowerCase(),href=el.getAttribute&&el.getAttribute('href')||'';
+  var booking=/#(reserve|book|booking)/.test(href)||/^(book|check my date|reserve|booking|check availability)/.test(t);
+  return booking&&r.bottom>innerHeight-76&&r.top<innerHeight-4;});}
+function syncDock(){
+ var slides=document.querySelectorAll('.ppt-slide');
+ var idx=(parseInt(document.documentElement.dataset.pptSlide||'1',10)||1)-1;
+ var slide=slides[Math.max(0,Math.min(slides.length-1,idx))];
+ var overlay=!!document.querySelector('.menu-sheet.open,.ax-ticket-modal.open,dialog[open]');
+ var show=document.body.classList.contains('ppt-on')&&idx>=1&&idx<=6&&!overlay&&!dupInDockZone(slide);
+ document.body.classList.remove('dock-suppressed','dock-overlap-off');
+ document.body.classList.toggle('dock-menu-off',!show&&idx>=1&&idx<=6);
+ dock.style.opacity=show?'1':'0';dock.style.visibility=show?'visible':'hidden';
+ dock.style.pointerEvents=show?'auto':'none';
+ dock.style.transform=show?'none':'translateY(90px)';
+ dock.setAttribute('aria-hidden',show?'false':'true');
+ if(btn)btn.tabIndex=show?0:-1;
+ dock.dataset.dockState=show?'clear':'yield:home-book-contact-overlay-or-duplicate-in-zone';
+ return show;}
+window.__axDockMenu={sync:syncDock};
+/* Exact landing: after every transition/resize, reapply deck
+   transform so active slide top=0 bottom=viewport, no partial. */
+function exactLanding(){if(window.__axneyPPT&&document.body.classList.contains('ppt-on')){window.__axneyPPT.go(window.__axneyPPT.index(),true);syncDock()}}
+document.addEventListener('transitionend',function(e){if(e.target.classList&&e.target.classList.contains('ppt-deck'))exactLanding()},true);
+addEventListener('resize',function(){setTimeout(exactLanding,80)},{passive:true});
+addEventListener('orientationchange',function(){setTimeout(exactLanding,120)},{passive:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',function(){setTimeout(exactLanding,80)},{passive:true});
+document.addEventListener('touchend',function(){setTimeout(exactLanding,720)},{capture:true,passive:true});
+window.__axExactLanding=exactLanding;
+
+addEventListener('resize',syncDock,{passive:true});
+document.addEventListener('click',function(){setTimeout(syncDock,60);setTimeout(syncDock,720)},true);
+document.addEventListener('touchend',function(){setTimeout(syncDock,80);setTimeout(syncDock,720)},{capture:true,passive:true});
+new MutationObserver(function(){requestAnimationFrame(syncDock)})
+ .observe(document.documentElement,{attributes:true,attributeFilter:['data-ppt-slide']});
+setInterval(syncDock,400);syncDock();setTimeout(syncDock,900);
+
+/* Boundary chaining: inner wrap remainder first; after boundary is
+   reached, extra 56px in same gesture advances exactly one slide.
+   Threshold prevents accidental advance while reaching form bottom. */
+var ts=null;
+document.addEventListener('touchstart',function(e){
+ if(e.touches.length!==1)return;
+ var t=e.target;
+ if(t.closest&&t.closest('.menu-sheet,.ax-ticket-modal,dialog,textarea,select,.review-rail,.svc-grid,.strip')){ts=null;return}
+ var wrap=t.closest?t.closest('.ppt-slide>.wrap,.ppt-slide>.ax-footer-inner'):null;
+ ts={y:e.touches[0].clientY,x:e.touches[0].clientX,wrap:wrap,boundaryY:null,dir:0,done:false};
+},{capture:true,passive:true});
+document.addEventListener('touchmove',function(e){
+ if(!ts||ts.done||!ts.wrap||!window.__axneyPPT)return;
+ var y=e.touches[0].clientY,dy=ts.y-y,dx=ts.x-e.touches[0].clientX;
+ if(Math.abs(dx)>Math.abs(dy)*1.2)return;
+ var dir=dy>0?1:-1,w=ts.wrap;
+ var atBoundary=dir>0?(w.scrollTop+w.clientHeight>=w.scrollHeight-2):(w.scrollTop<=2);
+ if(!atBoundary){ts.boundaryY=null;ts.dir=0;return}
+ if(ts.boundaryY===null||ts.dir!==dir){ts.boundaryY=y;ts.dir=dir;return}
+ var extra=dir>0?(ts.boundaryY-y):(y-ts.boundaryY);
+ if(extra>56){ts.done=true;window.__axneyPPT.step(dir);setTimeout(syncDock,80)}
+},{capture:true,passive:true});
+document.addEventListener('touchend',function(){ts=null},{capture:true,passive:true});
+})();
+</script>
 </body>
 </html>
